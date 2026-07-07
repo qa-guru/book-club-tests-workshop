@@ -1,25 +1,26 @@
 package tests;
 
 import org.junit.jupiter.api.Test;
+import pages.LoginPage;
+import pages.MainPage;
+import pages.components.HeaderComponent;
 
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
-import static com.codeborne.selenide.WebDriverConditions.urlContaining;
 
 
 public class LoginTests extends TestBase {
+
     @Test
     public void successfulAuthorization() {
-        open("/signin");
-        $("[data-testid=login-form]").shouldBe(visible);
+        loginPage.openPage();
 
-        $("[data-testid=username-input]").setValue("user-workshop");
-        $("[data-testid=password-input]").setValue("user-pass");
-        $("[data-testid=submit-button]").click();
+        loginPage.typeUserName("user-workshop");
+        loginPage.typePassword("user-pass");
+        loginPage.submitForm();
 
-        webdriver().shouldNotHave(urlContaining("/signin"));
-        $("[data-testid=login-form]").should(disappear);
-        $("[data-testid=profile-link]").shouldHave(text("Профиль"));
+        mainPage.checkPageIsOpened();
+        mainPage.header.checkProfileLinkText("Профиль");
     }
 
     @Test
@@ -34,15 +35,12 @@ public class LoginTests extends TestBase {
 
     @Test
     public void wrongCredentialsAuthorization() {
-        open("/signin");
-        $("[data-testid=login-form]").shouldBe(visible);
+        loginPage.openPage();
 
-        $("[data-testid=username-input]").setValue("user-workshop");
-        $("[data-testid=password-input]").setValue("wrong-password");
-        $("[data-testid=submit-button]").click();
+        loginPage.typeUserName("user-workshop");
+        loginPage.typePassword("wrong-password");
+        loginPage.submitForm();
 
-        webdriver().shouldHave(urlContaining("/signin"));
-        $("[data-testid=login-form]").shouldNot(disappear);
-        $("[data-testid=error-message]").shouldHave(text("Ты не пройдешь!"));
+        loginPage.checkErrorMessage("Ты не пройдешь!");
     }
 }
