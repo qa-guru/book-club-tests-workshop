@@ -40,18 +40,16 @@ public class LoginPage extends BasePage {
         return this;
     }
 
-    public LoginPage submitForm() {
+    public MainPage submitForm() {
         submitButton.click();
 
-        return this;
+        return new MainPage();
     }
 
     public MainPage login(String userName, String password) {
-        typeUserName(userName);
-        typePassword(password);
-        submitForm();
-
-        return new MainPage();
+        return typeUserName(userName)
+                .typePassword(password)
+                .submitForm();
     }
 
     public LoginPage checkErrorMessage(String message) {
