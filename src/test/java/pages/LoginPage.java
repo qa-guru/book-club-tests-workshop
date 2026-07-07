@@ -4,7 +4,6 @@ import com.codeborne.selenide.SelenideElement;
 
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
-import static com.codeborne.selenide.WebDriverConditions.urlContaining;
 
 public class LoginPage extends BasePage {
     private String pageUrl = "signin";
@@ -16,28 +15,48 @@ public class LoginPage extends BasePage {
             submitButton = $("[data-testid=submit-button]"),
             errorMessage = $("[data-testid=error-message]");
 
-    public void openPage() {
+    public LoginPage openPage() {
         open(pageUrl);
-        checkPageIsOpened();
+        checkLoginPageIsOpened();
+
+        return this;
     }
 
-    public void checkPageIsOpened() {
+    public LoginPage checkLoginPageIsOpened() {
         loginForm.shouldBe(visible);
+
+        return this;
     }
 
-    public void typeUserName(String userName) {
+    public LoginPage typeUserName(String userName) {
         userNameInput.setValue(userName);
+
+        return this;
     }
 
-    public void typePassword(String password) {
+    public LoginPage typePassword(String password) {
         passwordNameInput.setValue(password);
+
+        return this;
     }
 
-    public void submitForm() {
+    public LoginPage submitForm() {
         submitButton.click();
+
+        return this;
     }
 
-    public void checkErrorMessage(String message) {
+    public MainPage login(String userName, String password) {
+        typeUserName(userName);
+        typePassword(password);
+        submitForm();
+
+        return new MainPage();
+    }
+
+    public LoginPage checkErrorMessage(String message) {
         errorMessage.shouldHave(text(message));
+
+        return this;
     }
 }

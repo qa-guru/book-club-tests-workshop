@@ -1,7 +1,6 @@
 package pages;
 
 import com.codeborne.selenide.SelenideElement;
-import pages.components.HeaderComponent;
 
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
@@ -13,13 +12,17 @@ public class MainPage extends BasePage {
 
     private SelenideElement clubsPageContainer = $(".clubs-page");
 
-    public void openPage() {
+    public MainPage openPage() {
         open(pageUrl);
-        checkPageIsOpened();
+        checkMainPageIsOpened();
+
+        return this;
     }
 
-    public void checkPageIsOpened() {
+    public MainPage checkMainPageIsOpened() {
         webdriver().shouldHave(url(baseUrl));
         clubsPageContainer.shouldBe(visible);
+
+        return this;
     }
 }
