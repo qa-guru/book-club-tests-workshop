@@ -5,6 +5,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import pages.LoginPage;
 import pages.MainPage;
+import pages.RegistrationPage;
 
 import static com.codeborne.selenide.Selenide.closeWebDriver;
 import static tests.TestData.baseUrl;
@@ -12,6 +13,7 @@ import static tests.TestData.baseUrl;
 
 public class TestBase {
     LoginPage loginPage = new LoginPage();
+    RegistrationPage registrationPage = new RegistrationPage();
     MainPage mainPage = new MainPage();
 
     @BeforeAll

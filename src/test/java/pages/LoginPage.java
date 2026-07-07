@@ -13,7 +13,7 @@ public class LoginPage extends BasePage {
     private SelenideElement
             loginForm = $("[data-testid=login-form]"),
             userNameInput = $("[data-testid=username-input]"),
-            passwordNameInput = $("[data-testid=password-input]"),
+            passwordInput = $("[data-testid=password-input]"),
             submitButton = $("[data-testid=submit-button]"),
             errorMessage = $("[data-testid=error-message]");
 
@@ -38,7 +38,7 @@ public class LoginPage extends BasePage {
     }
 
     public LoginPage typePassword(String password) {
-        passwordNameInput.setValue(password);
+        passwordInput.setValue(password);
 
         return this;
     }
