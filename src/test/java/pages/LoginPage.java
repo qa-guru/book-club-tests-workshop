@@ -4,6 +4,8 @@ import com.codeborne.selenide.SelenideElement;
 
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
+import static com.codeborne.selenide.WebDriverConditions.url;
+import static tests.TestData.baseUrl;
 
 public class LoginPage extends BasePage {
     private String pageUrl = "signin";
@@ -23,6 +25,7 @@ public class LoginPage extends BasePage {
     }
 
     public LoginPage checkLoginPageIsOpened() {
+        webdriver().shouldHave(url(baseUrl + pageUrl));
         loginForm.shouldBe(visible);
 
         return this;
